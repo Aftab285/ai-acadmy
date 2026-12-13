@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { WHATSAPP_NUMBER, WHATSAPP_LINK } from "@/lib/constants";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Privacy Policy — Pakistan AI Online Academy",
+  title: "Privacy Policy",
   description:
     "Read the Privacy Policy of Pakistan AI Online Academy. Learn how we handle, collect, and protect your personal information when you enroll in our live online AI classes.",
   path: "/privacy-policy",

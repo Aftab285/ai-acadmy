@@ -1,107 +1,114 @@
 // JSON-LD Schema.org structured data generators
-import { SITE_NAME, SITE_DOMAIN, WHATSAPP_LINK, WHATSAPP_DEFAULT_MESSAGE } from "./constants";
+//
+// Rules followed here:
+// - Every URL is absolute, on the www host, with a trailing slash (absoluteUrl).
+// - Only facts that are true and visible on the site are marked up. No placeholder
+//   instructors, map coordinates or opening hours.
+// - Entities reference each other by @id so Google can join them into one graph.
+import {
+  SITE_NAME,
+  SITE_DOMAIN,
+  SITE_DESCRIPTION,
+  WHATSAPP_INTERNATIONAL,
+  absoluteUrl,
+} from "./constants";
 import type { Course, FAQItem } from "./constants";
+
+export const ORGANIZATION_ID = `${SITE_DOMAIN}/#organization`;
+export const WEBSITE_ID = `${SITE_DOMAIN}/#website`;
+
+type Lang = "en" | "ur";
+
+// Social / directory profiles. Add the real URLs here (Facebook, Instagram,
+// YouTube, LinkedIn, Google Business Profile) so search engines can connect them.
+export const SAME_AS: string[] = [];
 
 export function generateOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "EducationalOrganization"],
+    "@id": ORGANIZATION_ID,
     name: SITE_NAME,
-    url: SITE_DOMAIN,
-    logo: `${SITE_DOMAIN}/logo.png`,
-    description:
-      "Pakistan's leading online AI academy offering live classes in Artificial Intelligence, Machine Learning, ChatGPT, and Generative AI for students and beginners across Pakistan.",
-    foundingDate: "2024",
+    url: absoluteUrl("/"),
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_DOMAIN}/logo.png`,
+    },
+    image: `${SITE_DOMAIN}/og-image.png`,
+    description: SITE_DESCRIPTION,
+    telephone: WHATSAPP_INTERNATIONAL,
     areaServed: {
       "@type": "Country",
       name: "Pakistan",
     },
+    knowsLanguage: ["en", "ur"],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      url: WHATSAPP_LINK(WHATSAPP_DEFAULT_MESSAGE),
+      telephone: WHATSAPP_INTERNATIONAL,
+      url: absoluteUrl("/contact"),
+      areaServed: "PK",
       availableLanguage: ["English", "Urdu"],
     },
-    sameAs: [],
+    ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   };
 }
 
-export function generateLocalBusinessSchema() {
+export function generateWebSiteSchema(lang: Lang = "en") {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${SITE_DOMAIN}/#business`,
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE_NAME,
-    url: SITE_DOMAIN,
-    logo: `${SITE_DOMAIN}/logo.png`,
-    image: `${SITE_DOMAIN}/og-image.png`,
-    description:
-      "Pakistan's leading online AI academy offering live classes in Artificial Intelligence, Machine Learning, ChatGPT, and Generative AI for students and beginners across Pakistan.",
-    priceRange: "$$",
-    areaServed: {
-      "@type": "Country",
-      name: "Pakistan",
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "PK",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "30.3753",
-      longitude: "69.3451",
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "09:00",
-      closes: "21:00",
-    },
+    url: absoluteUrl("/"),
+    inLanguage: lang === "ur" ? ["ur", "en"] : ["en", "ur"],
+    publisher: { "@id": ORGANIZATION_ID },
   };
 }
 
-export function generateCourseSchema(course: Course) {
+/** Converts "8 Weeks" / "2 Months" into an ISO 8601 duration (P8W / P2M). */
+function toIsoDuration(duration: string): string | undefined {
+  const match = duration.match(/(\d+)\s*(week|month|day|hour)/i);
+  if (!match) return undefined;
+  const unit = { week: "W", month: "M", day: "D", hour: "H" }[
+    match[2].toLowerCase() as "week" | "month" | "day" | "hour"
+  ];
+  return unit === "H" ? `PT${match[1]}H` : `P${match[1]}${unit}`;
+}
+
+export function generateCourseSchema(course: Course, lang: Lang = "en") {
+  const path = lang === "ur" ? `/ur/courses/${course.slug}` : `/courses/${course.slug}`;
+  const iso = toIsoDuration(course.duration);
   return {
     "@context": "https://schema.org",
     "@type": "Course",
+    "@id": `${absoluteUrl(path)}#course`,
     name: course.title,
     description: course.description,
+    url: absoluteUrl(path),
     provider: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: SITE_NAME,
-      url: SITE_DOMAIN,
+      sameAs: absoluteUrl("/"),
     },
-    url: `${SITE_DOMAIN}/courses/${course.slug}`,
     educationalLevel: course.level,
-    courseMode: "Online",
-    deliveryMode: "Online",
-    isAccessibleForFree: false,
-    inLanguage: "en",
+    inLanguage: lang,
     availableLanguage: ["English", "Urdu"],
-    hasCourseInstance: {
-      "@type": "CourseInstance",
-      courseMode: "Online",
-      instructor: {
-        "@type": "Person",
-        name: "AI Expert Instructor",
-      },
-      duration: course.duration,
-    },
-    about: course.topics.map((topic) => ({
-      "@type": "Thing",
-      name: topic,
-    })),
+    isAccessibleForFree: false,
+    ...(iso ? { timeRequired: iso } : {}),
+    teaches: course.topics,
     audience: {
       "@type": "EducationalAudience",
       educationalRole: "student",
+      audienceType: course.ageGroup,
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      ...(iso
+        ? { courseSchedule: { "@type": "Schedule", duration: iso, repeatFrequency: "P1W" } }
+        : {}),
     },
   };
 }
@@ -131,7 +138,7 @@ export function generateBreadcrumbSchema(
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${SITE_DOMAIN}${item.url}`,
+      item: absoluteUrl(item.url),
     })),
   };
 }
@@ -141,25 +148,31 @@ export function generateArticleSchema(article: {
   description: string;
   slug: string;
   date: string;
+  dateModified?: string;
   author: string;
   category: string;
+  lang?: Lang;
 }) {
+  const lang = article.lang ?? "en";
+  const url = absoluteUrl(lang === "ur" ? `/ur/blog/${article.slug}` : `/blog/${article.slug}`);
+  const authorIsOrganization = article.author.trim() === SITE_NAME;
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: article.title,
     description: article.description,
-    url: `${SITE_DOMAIN}/blog/${article.slug}`,
+    url,
+    image: `${SITE_DOMAIN}/og-image.png`,
     datePublished: article.date,
-    dateModified: article.date,
-    author: {
-      "@type": "Person",
-      name: article.author,
-    },
+    dateModified: article.dateModified ?? article.date,
+    author: authorIsOrganization
+      ? { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: absoluteUrl("/") }
+      : { "@type": "Person", name: article.author },
     publisher: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: SITE_NAME,
-      url: SITE_DOMAIN,
+      url: absoluteUrl("/"),
       logo: {
         "@type": "ImageObject",
         url: `${SITE_DOMAIN}/logo.png`,
@@ -167,10 +180,10 @@ export function generateArticleSchema(article: {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_DOMAIN}/blog/${article.slug}`,
+      "@id": url,
     },
     articleSection: article.category,
-    inLanguage: "en",
+    inLanguage: lang,
   };
 }
 
@@ -184,16 +197,8 @@ export function generateWebPageSchema(page: {
     "@type": "WebPage",
     name: page.title,
     description: page.description,
-    url: `${SITE_DOMAIN}${page.url}`,
-    isPartOf: {
-      "@type": "WebSite",
-      name: SITE_NAME,
-      url: SITE_DOMAIN,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_DOMAIN,
-    },
+    url: absoluteUrl(page.url),
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORGANIZATION_ID },
   };
 }

@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { WHATSAPP_NUMBER, WHATSAPP_LINK } from "@/lib/constants";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "رازداری کی پالیسی (Privacy Policy) — پاکستان AI آن لائن اکیڈمی",
+  title: "رازداری کی پالیسی (Privacy Policy)",
   description:
     "پاکستان AI آن لائن اکیڈمی کی رازداری کی پالیسی پڑھیں۔ جانیں کہ جب آپ ہماری لائیو آن لائن AI کلاسز میں داخلہ لیتے ہیں تو ہم آپ کی ذاتی معلومات کو کس طرح ہینڈل، جمع اور محفوظ کرتے ہیں۔",
   path: "/ur/privacy-policy",

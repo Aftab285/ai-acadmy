@@ -33,7 +33,7 @@ export default function BlogPreview({ lang = 'en' }: { lang?: 'en' | 'ur' }) {
           {recentPosts.map((post) => (
             <BlogCard
               key={post.slug}
-              slug={isUrdu ? `/ur/blog/${post.slug}` : `/blog/${post.slug}`}
+              slug={post.slug}
               title={post.title}
               description={post.description}
               category={post.category}

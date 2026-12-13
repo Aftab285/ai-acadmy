@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts, getRelatedPosts } from "@/lib/blog";
+import { buildAlternates } from "@/lib/metadata";
 import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/schema";
 import { getCategoryBySlug } from "@/lib/blog";
 import { WHATSAPP_LINK, WHATSAPP_DEFAULT_MESSAGE } from "@/lib/constants";
@@ -29,21 +30,21 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const category = getCategoryBySlug(post.category);
 
   return {
-    title: `${post.title} | Pakistan AI Online Academy Blog`,
+    // Long post titles skip the brand suffix so Google doesn't truncate the topic.
+    title: post.title.length > 45 ? { absolute: post.title } : post.title,
     description: post.description,
     keywords: post.keywords,
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `https://pakistanaionlineacademy.com/blog/${post.slug}`,
+      url: buildAlternates(`/blog/${post.slug}`).canonical,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: post.title }],
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
       section: category?.name || post.category,
     },
-    alternates: {
-      canonical: `https://pakistanaionlineacademy.com/blog/${post.slug}`,
-    },
+    alternates: buildAlternates(`/blog/${post.slug}`),
   };
 }
 

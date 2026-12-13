@@ -16,7 +16,7 @@ import StatsCounter from "@/components/ui/StatsCounter";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "پاکستان میں آن لائن AI کورسز | پاکستان AI اکیڈمی",
+  title: "پاکستان میں آن لائن AI کورسز | پاکستان AI آن لائن اکیڈمی",
   description:
     "پاکستان میں طلباء اور مبتدیوں کے لیے لائیو آن لائن کلاسز۔ آرٹیفیشل انٹیلیجنس، مشین لرننگ، اور چیٹ جی پی ٹی سیکھیں۔",
   path: "/ur",

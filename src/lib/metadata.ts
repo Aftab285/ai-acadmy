@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_DOMAIN, SITE_DESCRIPTION } from "./constants";
+import { SITE_NAME, SITE_DOMAIN, SITE_DESCRIPTION, absoluteUrl } from "./constants";
 
 interface PageMetadataOptions {
   title: string;
@@ -18,39 +18,18 @@ export function generatePageMetadata({
   ogImage = "/og-image.png",
   noIndex = false,
 }: PageMetadataOptions): Metadata {
-  const isUrduPath = path.startsWith('/ur') || path.includes('/ur/');
-  
-  const englishRelativePath = isUrduPath 
-    ? (path.replace(/^\/ur/, '') === '' ? '/' : path.replace(/^\/ur/, '')) 
-    : path;
-
-  const urduRelativePath = isUrduPath 
-    ? path 
-    : (path === '/' ? '/ur' : `/ur${path}`);
-
-  const canonicalUrl = `${SITE_DOMAIN}${path}`;
-  const englishUrl = `${SITE_DOMAIN}${englishRelativePath}`;
-  const urduUrl = `${SITE_DOMAIN}${urduRelativePath}`;
+  const isUrduPath = path === '/ur' || path.startsWith('/ur/');
+  const { canonical: canonicalUrl, languages } = buildAlternates(path);
 
   const fullTitle = title;
 
   return {
     title: fullTitle,
     description,
-    keywords: [
-      ...keywords,
-      "AI Course Pakistan",
-      "Online AI Course Pakistan",
-      "Artificial Intelligence Course Pakistan",
-      "Pakistan AI Online Academy",
-    ],
+    ...(keywords.length ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        en: englishUrl,
-        ur: urduUrl,
-        'x-default': englishUrl,
-      },
+      languages,
     },
     openGraph: {
       title: fullTitle,
@@ -80,37 +59,33 @@ export function generatePageMetadata({
   };
 }
 
+/**
+ * Canonical + hreflang alternates for a path (English or /ur/ version).
+ * Every URL is absolute, on the www host, with a trailing slash.
+ */
+export function buildAlternates(path: string) {
+  const isUrduPath = path === "/ur" || path.startsWith("/ur/");
+  const englishPath = isUrduPath ? path.replace(/^\/ur/, "") || "/" : path;
+  const urduPath = isUrduPath ? path : englishPath === "/" ? "/ur" : `/ur${englishPath}`;
+  const englishUrl = absoluteUrl(englishPath);
+  const urduUrl = absoluteUrl(urduPath);
+  return {
+    canonical: absoluteUrl(path),
+    languages: {
+      en: englishUrl,
+      ur: urduUrl,
+      "x-default": englishUrl,
+    },
+  };
+}
+
 export const DEFAULT_METADATA: Metadata = {
   metadataBase: new URL(SITE_DOMAIN),
   title: {
-    default: `${SITE_NAME} — Pakistan's Leading Online AI Academy`,
+    default: `Online AI Courses in Pakistan | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    "AI Course Pakistan",
-    "Online AI Course Pakistan",
-    "Artificial Intelligence Course Pakistan",
-    "AI Classes Pakistan",
-    "AI Classes Online",
-    "AI Course for Kids",
-    "AI Course for Students",
-    "AI Academy Pakistan",
-    "AI Learning Pakistan",
-    "Learn AI Online",
-    "Best AI Course Pakistan",
-    "Artificial Intelligence Classes",
-    "Artificial Intelligence Training",
-    "AI Teacher",
-    "AI Instructor",
-    "Machine Learning Course Pakistan",
-    "Generative AI Course",
-    "ChatGPT Course Pakistan",
-    "Learn Artificial Intelligence",
-    "AI Education Pakistan",
-    "Online AI Academy",
-    "Future Skills Pakistan",
-  ],
   authors: [{ name: SITE_NAME, url: SITE_DOMAIN }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -121,9 +96,9 @@ export const DEFAULT_METADATA: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_PK",
-    url: SITE_DOMAIN,
+    url: absoluteUrl("/"),
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Pakistan's Leading Online AI Academy`,
+    title: `Online AI Courses in Pakistan | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
     images: [
       {
@@ -136,7 +111,7 @@ export const DEFAULT_METADATA: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Pakistan's Leading Online AI Academy`,
+    title: `Online AI Courses in Pakistan | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
     images: [`${SITE_DOMAIN}/og-image.png`],
   },

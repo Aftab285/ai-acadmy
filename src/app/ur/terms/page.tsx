@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { WHATSAPP_NUMBER, WHATSAPP_INTERNATIONAL } from "@/lib/constants";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "سروس کی شرائط (Terms of Service) — پاکستان AI آن لائن اکیڈمی",
+  title: "سروس کی شرائط (Terms of Service)",
   description:
     "پاکستان AI آن لائن اکیڈمی میں لائیو آن لائن کلاسز میں داخلے کے لیے سروس کی شرائط و ضوابط کا جائزہ لیں۔ کلاس کے قوانین، فیس کی شرائط اور تعلیمی پالیسیوں کے بارے میں جانیں۔",
   path: "/ur/terms",

@@ -3,7 +3,7 @@ import { Inter, Outfit } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "../globals.css";
 import { DEFAULT_METADATA } from "@/lib/metadata";
-import { generateOrganizationSchema, generateLocalBusinessSchema } from "@/lib/schema";
+import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/schema";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
@@ -34,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const orgSchema = generateOrganizationSchema();
-  const businessSchema = generateLocalBusinessSchema();
+  const websiteSchema = generateWebSiteSchema("en");
 
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
@@ -47,7 +47,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
       <body className="font-inter antialiased">

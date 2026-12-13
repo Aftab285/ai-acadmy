@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildAlternates } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts, getRelatedPosts } from "@/lib/blog";
 import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/schema";
@@ -28,27 +29,22 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const category = getCategoryBySlug(post.category);
 
   return {
-    title: `${post.title} | پاکستان AI آن لائن اکیڈمی بلاگ`,
+    // Long post titles skip the brand suffix so Google doesn't truncate the topic.
+    title: post.title.length > 45 ? { absolute: post.title } : post.title,
     description: post.description,
     keywords: post.keywords,
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `https://www.pakistanaionlineacademy.com/ur/blog/${post.slug}`,
+      url: buildAlternates(`/ur/blog/${post.slug}`).canonical,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: post.title }],
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
       section: category?.name || post.category,
       locale: "ur_PK",
     },
-    alternates: {
-      canonical: `https://www.pakistanaionlineacademy.com/ur/blog/${post.slug}`,
-      languages: {
-        en: `https://www.pakistanaionlineacademy.com/blog/${post.slug}`,
-        ur: `https://www.pakistanaionlineacademy.com/ur/blog/${post.slug}`,
-        'x-default': `https://www.pakistanaionlineacademy.com/blog/${post.slug}`,
-      },
-    },
+    alternates: buildAlternates(`/ur/blog/${post.slug}`),
   };
 }
 
@@ -87,6 +83,7 @@ export default async function UrduBlogPostPage({ params }: BlogPostPageProps) {
     date: post.date,
     author: post.author,
     category: category?.name || post.category,
+    lang: "ur",
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([

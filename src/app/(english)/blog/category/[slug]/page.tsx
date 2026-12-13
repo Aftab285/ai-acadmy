@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostsByCategory, getCategoryBySlug } from "@/lib/blog";
-import { BLOG_CATEGORIES } from "@/lib/constants";
+import { BLOG_CATEGORIES, absoluteUrl } from "@/lib/constants";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import BlogCard from "@/components/ui/BlogCard";
@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   if (!category) return {};
 
   return {
-    title: `${category.name} Articles | Pakistan AI Online Academy Blog`,
+    title: `${category.name} Articles`,
     description: `Read expert articles, guides, and tutorials about ${category.name} on the Pakistan AI Online Academy blog.`,
     alternates: {
-      canonical: `https://pakistanaionlineacademy.com/blog/category/${category.slug}`,
+      canonical: absoluteUrl(`/blog/category/${category.slug}`),
     },
     robots: {
       index: false,

@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { COURSES, SITE_DOMAIN } from "@/lib/constants";
+import { COURSES, absoluteUrl } from "@/lib/constants";
 import { getAllPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "/privacy-policy", lastModified: new Date("2025-06-25") },
     { route: "/terms", lastModified: new Date("2025-06-25") },
   ].map((item) => ({
-    url: `${SITE_DOMAIN}${item.route}`,
+    url: absoluteUrl(item.route || "/"),
     lastModified: item.lastModified,
   }));
 
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ur/privacy-policy",
     "/ur/terms",
   ].map((route) => ({
-    url: `${SITE_DOMAIN}${route}`,
+    url: absoluteUrl(route),
     lastModified: new Date("2026-08-28"),
   }));
 
@@ -49,27 +49,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : new Date("2025-06-25");
 
     return {
-      url: `${SITE_DOMAIN}/courses/${course.slug}`,
+      url: absoluteUrl(`/courses/${course.slug}`),
       lastModified,
     };
   });
 
   // 4. Urdu Course detail pages (published 2026-08-28)
   const coursePagesUr = COURSES.map((course) => ({
-    url: `${SITE_DOMAIN}/ur/courses/${course.slug}`,
+    url: absoluteUrl(`/ur/courses/${course.slug}`),
     lastModified: new Date("2026-08-28"),
   }));
 
   // 5. English Blog post pages (using each post's actual publication date)
   const posts = getAllPosts();
   const postPagesEn = posts.map((post) => ({
-    url: `${SITE_DOMAIN}/blog/${post.slug}`,
+    url: absoluteUrl(`/blog/${post.slug}`),
     lastModified: new Date(post.date),
   }));
 
   // 6. Urdu Blog post pages (published 2026-08-28)
   const postPagesUr = posts.map((post) => ({
-    url: `${SITE_DOMAIN}/ur/blog/${post.slug}`,
+    url: absoluteUrl(`/ur/blog/${post.slug}`),
     lastModified: new Date("2026-08-28"),
   }));
 

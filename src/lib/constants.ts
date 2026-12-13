@@ -3,7 +3,20 @@
 export const SITE_NAME = "Pakistan AI Online Academy";
 export const SITE_DOMAIN = "https://www.pakistanaionlineacademy.com";
 export const SITE_DESCRIPTION =
-  "Pakistan's leading online AI academy offering live classes in Artificial Intelligence, Machine Learning, ChatGPT, and Generative AI for students and beginners across Pakistan.";
+  "Live online classes in Artificial Intelligence, Machine Learning, ChatGPT, Generative AI and Python for kids, students and beginners across Pakistan, taught in Urdu and English.";
+
+/**
+ * Build an absolute URL on the canonical host (www) with a trailing slash,
+ * matching next.config.ts `trailingSlash: true` so canonicals, hreflang,
+ * Open Graph URLs and the sitemap all point at the exact URL that is served.
+ */
+export function absoluteUrl(path: string = "/"): string {
+  let clean = path.trim();
+  if (!clean.startsWith("/")) clean = `/${clean}`;
+  clean = clean.replace(/\/{2,}/g, "/");
+  if (!clean.endsWith("/")) clean = `${clean}/`;
+  return `${SITE_DOMAIN}${clean}`;
+}
 export const SITE_TAGLINE = "Leading the AI Revolution";
 
 // WhatsApp

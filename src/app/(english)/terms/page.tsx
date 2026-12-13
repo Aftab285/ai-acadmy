@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { WHATSAPP_NUMBER, WHATSAPP_INTERNATIONAL } from "@/lib/constants";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Terms of Service — Pakistan AI Online Academy",
+  title: "Terms of Service",
   description:
     "Review the Terms of Service and Conditions for enrolling in live online classes at Pakistan AI Online Academy. Learn about class rules, fee terms, and academic policies.",
   path: "/terms",

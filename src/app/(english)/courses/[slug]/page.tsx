@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { COURSES, WHATSAPP_LINK, WHATSAPP_NUMBER, FAQ_DATA, DEMO_VIDEO_URL } from "@/lib/constants";
+import { buildAlternates } from "@/lib/metadata";
 import { generateCourseSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import CTAButton from "@/components/ui/CTAButton";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
   if (!course) return {};
 
   return {
-    title: `${course.shortTitle} | Pakistan AI Academy`,
+    title: `${course.shortTitle} Online in Pakistan`,
     description: course.description,
     keywords: [
       course.shortTitle,
@@ -40,12 +41,11 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
     openGraph: {
       title: course.title,
       description: course.description,
-      url: `https://pakistanaionlineacademy.com/courses/${course.slug}`,
+      url: buildAlternates(`/courses/${course.slug}`).canonical,
       type: "website",
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: course.title }],
     },
-    alternates: {
-      canonical: `https://pakistanaionlineacademy.com/courses/${course.slug}`,
-    },
+    alternates: buildAlternates(`/courses/${course.slug}`),
   };
 }
 

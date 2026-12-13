@@ -17,7 +17,7 @@ import StatsCounter from "@/components/ui/StatsCounter";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Online AI Courses in Pakistan | Pakistan AI Academy",
+  title: "Online AI Courses in Pakistan | Pakistan AI Online Academy",
   description:
     "Master Artificial Intelligence, Machine Learning & ChatGPT with live online classes in Pakistan. Designed for students and beginners.",
   path: "/",

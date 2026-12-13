@@ -9,7 +9,7 @@ import CTASection from "@/components/sections/CTASection";
 import FAQAccordion from "@/components/ui/FAQAccordion";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "AI Courses in Pakistan | Pakistan AI Academy",
+  title: "Online AI Courses in Pakistan for Kids & Students",
   description:
     "Explore our live online AI, Python, ChatGPT, and Generative AI courses designed for students and beginners in Pakistan.",
   path: "/courses",

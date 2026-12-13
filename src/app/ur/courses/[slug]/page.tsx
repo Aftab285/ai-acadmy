@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildAlternates } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { WHATSAPP_LINK, WHATSAPP_NUMBER, DEMO_VIDEO_URL } from "@/lib/constants";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
   if (!course) return {};
 
   return {
-    title: `${course.shortTitle} | پاکستان AI اکیڈمی`,
+    title: `${course.shortTitle} — آن لائن، پاکستان`,
     description: course.description,
     keywords: [
       course.shortTitle,
@@ -41,18 +42,12 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
     openGraph: {
       title: course.title,
       description: course.description,
-      url: `https://www.pakistanaionlineacademy.com/ur/courses/${course.slug}`,
+      url: buildAlternates(`/ur/courses/${course.slug}`).canonical,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: course.title }],
       type: "website",
       locale: "ur_PK",
     },
-    alternates: {
-      canonical: `https://www.pakistanaionlineacademy.com/ur/courses/${course.slug}`,
-      languages: {
-        en: `https://www.pakistanaionlineacademy.com/courses/${course.slug}`,
-        ur: `https://www.pakistanaionlineacademy.com/ur/courses/${course.slug}`,
-        'x-default': `https://www.pakistanaionlineacademy.com/courses/${course.slug}`,
-      },
-    },
+    alternates: buildAlternates(`/ur/courses/${course.slug}`),
   };
 }
 
@@ -64,7 +59,7 @@ export default async function UrduCourseDetailPage({ params }: CoursePageProps) 
     notFound();
   }
 
-  const courseSchema = generateCourseSchema(course as unknown as import('@/lib/constants').Course);
+  const courseSchema = generateCourseSchema(course as unknown as import('@/lib/constants').Course, "ur");
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "ہوم", url: "/ur" },
     { name: "کورسز", url: "/ur/courses" },

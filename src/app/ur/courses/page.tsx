@@ -9,7 +9,7 @@ import CTASection from "@/components/sections/CTASection";
 import FAQAccordion from "@/components/ui/FAQAccordion";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "آن لائن AI کورسز | پاکستان AI اکیڈمی",
+  title: "بچوں اور طلباء کے لیے آن لائن AI کورسز",
   description:
     "طلباء اور مبتدیوں کے لیے آن لائن AI کورسز۔ لائیو کلاسز کے ذریعے مشین لرننگ، چیٹ جی پی ٹی اور پائتھون سیکھیں۔",
   path: "/ur/courses",
@@ -38,7 +38,7 @@ export default function UrduCoursesPage() {
     { name: "کورسز", url: "/ur/courses" },
   ];
 
-  const courseSchemas = COURSES.map((course) => generateCourseSchema(course));
+  const courseSchemas = COURSES.map((course) => generateCourseSchema(course, "ur"));
   const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs);
 
   return (

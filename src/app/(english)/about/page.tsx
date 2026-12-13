@@ -8,7 +8,7 @@ import Icon from "@/components/ui/Icon";
 import CTASection from "@/components/sections/CTASection";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "About Pakistan AI Online Academy — Our Mission & Vision",
+  title: "About Us — Our Mission & Vision",
   description:
     "Learn about Pakistan AI Online Academy, our mission to provide world-class AI education to students across Pakistan through live online classes, and our vision for the future of AI education.",
   path: "/about",

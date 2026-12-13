@@ -8,7 +8,7 @@ import Icon from "@/components/ui/Icon";
 import CTASection from "@/components/sections/CTASection";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "پاکستان AI آن لائن اکیڈمی کے بارے میں — ہمارا مشن اور وژن",
+  title: "ہمارے بارے میں — ہمارا مشن اور وژن",
   description:
     "پاکستان AI آن لائن اکیڈمی کے بارے میں جانیں، ہمارا مشن لائیو آن لائن کلاسز کے ذریعے پاکستان بھر کے طلبہ کو عالمی معیار کی AI تعلیم فراہم کرنا اور مستقبل کے تعلیمی وژن کو پیش کرنا ہے۔",
   path: "/ur/about",

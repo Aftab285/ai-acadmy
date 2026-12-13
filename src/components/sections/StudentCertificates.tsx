@@ -86,9 +86,16 @@ export default function StudentCertificates() {
 
           {/* Scrolling track */}
           <div className="flex w-max gap-8 animate-marquee">
-            {marqueeList.map((item, idx) => (
+            {marqueeList.map((item, idx) => {
+              // The second copy only exists to make the marquee loop seamlessly.
+              // Hide it from screen readers and search engines so each certificate
+              // is announced and indexed once.
+              const isLoopCopy = idx >= CERTIFICATES.length;
+              return (
               <div
                 key={`${item.id}-${idx}`}
+                aria-hidden={isLoopCopy || undefined}
+                {...(isLoopCopy ? { "data-nosnippet": "" } : {})}
                 className="w-[280px] sm:w-[360px] bg-slate-900/60 backdrop-blur-md rounded-2xl p-4 border border-white/10 shadow-xl transition-all duration-300 hover:border-primary/50 hover:shadow-primary/10 cursor-pointer"
                 onClick={() => setSelectedImg(item.imagePath)}
               >
@@ -96,7 +103,7 @@ export default function StudentCertificates() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-950 group">
                   <Image
                     src={item.imagePath}
-                    alt={`Certificate earned by ${item.studentName}`}
+                    alt={isLoopCopy ? "" : `AI course certificate earned by ${item.studentName}`}
                     fill
                     className="object-contain p-1 transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 280px, 360px"
@@ -114,9 +121,9 @@ export default function StudentCertificates() {
 
                 {/* Student Info Details */}
                 <div className="mt-4 text-center">
-                  <h4 className="font-outfit text-base font-bold text-white tracking-wide truncate">
+                  <p className="font-outfit text-base font-bold text-white tracking-wide truncate">
                     {item.studentName}
-                  </h4>
+                  </p>
                   <p className="text-xs font-semibold text-secondary-light mt-1">
                     {isUrdu ? "AI فاؤنڈیشن کورس" : item.courseName}
                   </p>
@@ -125,7 +132,8 @@ export default function StudentCertificates() {
                   </p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

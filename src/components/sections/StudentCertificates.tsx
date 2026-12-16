@@ -104,8 +104,9 @@ export default function StudentCertificates() {
                   <Image
                     src={item.imagePath}
                     alt={isLoopCopy ? "" : `AI course certificate earned by ${item.studentName}`}
-                    fill
-                    className="object-contain p-1 transition-transform duration-500 group-hover:scale-105"
+                    width={1024}
+                    height={723}
+                    className="absolute inset-0 h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 280px, 360px"
                   />
                   {/* View Icon Overlay */}
@@ -161,8 +162,9 @@ export default function StudentCertificates() {
             <Image
               src={selectedImg}
               alt="Student Certificate Full View"
-              fill
-              className="object-contain"
+              width={1024}
+              height={723}
+              className="absolute inset-0 h-full w-full object-contain"
               sizes="100vw"
               priority
             />
